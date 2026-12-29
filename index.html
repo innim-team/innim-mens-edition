@@ -56,32 +56,91 @@
     .login-panel:before{content:"";position:absolute;z-index:0;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 8% 0%,rgba(178,126,255,.13),transparent 48%),radial-gradient(ellipse at 100% 60%,rgba(49,170,255,.14),transparent 46%),linear-gradient(180deg,rgba(255,255,255,.055),transparent 24%),linear-gradient(112deg,transparent 22%,rgba(199,218,255,.025) 31%,rgba(185,142,255,.075) 39%,rgba(99,216,255,.065) 45%,transparent 57%);pointer-events:none}
     .login-panel:after{content:"";position:absolute;z-index:2;top:1px;left:8%;width:84%;height:1px;background:linear-gradient(90deg,transparent,rgba(220,211,255,.4) 24%,rgba(168,225,255,.56) 52%,rgba(193,156,255,.38) 78%,transparent);box-shadow:0 0 12px rgba(105,190,255,.24);pointer-events:none}
     .login-panel form,.login-panel .fine{position:relative;z-index:1}
-    #login .field{margin:0 0 19px}
+    #login .field{margin:0 0 8px}
     #login .field label{color:#c2bbd1}
     #login .field input{height:56px;border-radius:10px;border-color:rgba(164,130,213,.27);background:rgba(3,4,11,.52);font-size:14px}
     #login .field input::placeholder{color:#777189}
     #login .field input:focus{border-color:rgba(160,121,222,.62);box-shadow:0 0 0 3px rgba(146,89,218,.12)}
-    #login .btn{height:56px}
+    .slack-input{position:relative}
+    .slack-at{position:absolute;z-index:1;left:17px;top:50%;transform:translateY(-50%);color:#75b9f5;font-size:15px;font-weight:500;pointer-events:none}
+    #login .slack-input input{padding-left:37px}
+    #login .field input[aria-invalid="true"]{border-color:rgba(226,157,205,.7)}
+    #login-error{height:34px;margin:6px 2px 0;color:#d9c8e8;font-size:12px;line-height:1.35;opacity:0;transition:opacity .18s ease}
+    #login-error.is-visible{opacity:1}
+    #login .btn{display:block;width:48%;min-width:180px;max-width:260px;height:50px;margin:0 auto}
     #login .btn:focus-visible,.again:focus-visible{outline:2px solid rgba(139,220,255,.8);outline-offset:4px}
-    #login .fine{margin-top:22px;color:#9690a5;font-size:11px;letter-spacing:.015em}
-    @media(max-width:680px){#login .entry{max-width:460px}#login .entry h1{font-size:clamp(36px,10vw,44px);margin-bottom:20px;white-space:normal;transform:translateY(-36px)}#login .entry>p{max-width:100%;font-size:14px;line-height:1.6;margin-bottom:30px;white-space:normal;transform:translateY(-18px)}.login-panel{--login-radius:21px}#login .field{margin-bottom:16px}#login .field input,#login .btn{height:54px}#login .fine{margin-top:19px}}
+    #login .fine{margin:0 0 22px;color:#9690a5;font-size:11px;letter-spacing:.015em;text-align:center}
+    .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+    #login .entry>p{margin-bottom:24px;transform:none}
+    .login-panel{padding-top:clamp(22px,3vw,34px);padding-bottom:clamp(22px,3vw,34px)}
+    #login .btn{border-color:rgba(207,187,255,.42);color:#eeeaf6}
+    @media(max-width:680px){#login .entry{max-width:460px}#login .entry h1{font-size:clamp(36px,10vw,44px);margin-bottom:20px;white-space:normal;transform:translateY(-36px)}#login .entry>p{max-width:100%;font-size:14px;line-height:1.6;margin-bottom:24px;white-space:normal;transform:none}.login-panel{--login-radius:21px;padding-top:22px;padding-bottom:22px}#login .field{margin-bottom:8px}#login .field input{height:54px}#login .btn{width:min(100%,240px);min-width:0;max-width:240px;height:49px}#login-error{font-size:11px;line-height:1.35}#login .fine{margin:0 0 20px}}
+    .reveal-card h2{font-size:clamp(28px,3.4vw,40px);white-space:nowrap;overflow-wrap:anywhere}
+    .card-copy{overflow-wrap:anywhere}
+    .card-paragraph--bold{color:#ede7f8;font-weight:600}
+    .card-achievement{display:table;max-width:100%;margin:28px auto 0;padding:10px 15px;border:1px solid rgba(117,185,245,.25);border-radius:999px;background:rgba(64,126,194,.08);color:#92c9f5;font-size:clamp(10px,1.3vw,12px);font-weight:600;letter-spacing:.12em;line-height:1.55;text-align:center;overflow-wrap:anywhere;text-wrap:balance}
+    @media(max-width:680px){.reveal-card h2{font-size:clamp(29px,8vw,36px);white-space:normal}}
+    /* Final prediction-card composition */
+    .card-kicker{margin-bottom:26px;font-size:12px;letter-spacing:.1em;word-spacing:.3em}
+    .reveal-card h2{width:100%;max-width:680px;margin:0 auto 25px;font-size:clamp(24px,2.7vw,32px);line-height:1.16;letter-spacing:0;white-space:normal;overflow-wrap:normal;text-wrap:balance}
+    #prediction-paragraphs{width:min(590px,100%);margin:0 auto}
+    #prediction-paragraphs .card-copy{width:100%;max-width:none;text-align:center}
+    #prediction-paragraphs .card-rule{margin:17px 0 15px}
+    .card-achievement{display:block;margin:22px auto 0;padding:0;border:0;border-radius:0;background:none;color:#92c9f5;box-shadow:none;text-shadow:0 0 14px rgba(117,185,245,.3);font-size:clamp(10px,1.3vw,12px);letter-spacing:.12em}
+    .card-achievement:before{content:"";display:block;width:52px;height:1px;margin:0 auto 15px;background:linear-gradient(90deg,transparent,rgba(117,185,245,.78),transparent);box-shadow:0 0 8px rgba(117,185,245,.38)}
+    /* Keep the title locked to the card while the card itself reveals. */
+    .reveal-card h2{animation:none}
+    .reveal-layout{flex-direction:column;align-items:center}
+    .answer-actions{display:flex;flex-direction:column;align-items:center;margin-top:24px}
+    #answer .again{margin:0}
+    @media(max-width:680px){.card-kicker{margin-bottom:23px;font-size:11px;letter-spacing:.1em;word-spacing:.25em}.reveal-card h2{font-size:clamp(22px,6.1vw,28px);line-height:1.18;margin-bottom:22px}#prediction-paragraphs .card-rule{margin:15px 0 14px}.card-achievement{margin-top:20px;letter-spacing:.09em}.card-achievement:before{margin-bottom:13px}.answer-actions{margin-top:20px}}
   </style>
 </head>
 <body><div class="stars"></div><div class="flash" id="flash"></div>
 <div class="shell"><header class="top"><a class="brand" href="#waiting" aria-label="INNIM MEN'S EDITION — перейти к сфере"><img class="brand-mark" src="assets/logo_sq_206-blue.png" alt=""><span class="brand-copy"><span class="brand-name">INNIM</span><span class="brand-subtitle">MEN'S EDITION</span></span></a></header>
 <main>
-<section class="screen active" id="login"><div class="entry"><h1 id="login-title">Всё начинается с тебя</h1><p>Введи свою рабочую почту, чтобы открыть персональный прогноз</p><div class="login-panel"><form id="loginForm" aria-labelledby="login-title"><div class="field"><label for="email">Рабочая почта</label><input id="email" type="email" placeholder="name@company.ru" autocomplete="email" required></div><button class="btn" type="submit">Продолжить <span aria-hidden="true">↗</span></button></form><div class="fine">Доступ только для команды INNIM</div></div></div></section>
+<section class="screen active" id="login"><div class="entry"><h1 id="login-title">Всё начинается с тебя</h1><p>Введи свой ник в Slack, чтобы открыть персональный прогноз</p><div class="login-panel"><form id="loginForm" aria-labelledby="login-title" novalidate><div class="fine">Доступ только для команды INNIM</div><div class="field"><label class="visually-hidden" for="slackNick">Твой ник в Slack</label><div class="slack-input"><span class="slack-at" aria-hidden="true">@</span><input id="slackNick" name="slackNick" type="text" placeholder="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required aria-describedby="login-error"></div><p id="login-error" role="alert" aria-hidden="true"></p></div><button class="btn" type="submit">Продолжить</button></form></div></div></section>
 <section class="screen" id="waiting"><div class="hero"><h1 tabindex="-1">Хватит дебажить прошлое</h1><div class="orb-stage"><div class="orb-media"><img src="assets/orb.png" alt="Светящаяся фиолетово-голубая сфера"><video class="calm" src="assets/orb-calm.mp4" muted playsinline loop preload="auto"></video><video class="burst" src="assets/orb-awakening.mp4" muted playsinline preload="auto"></video></div></div><p class="sub">Пора посмотреть, что будет дальше</p><button class="btn" id="predict">Узнать свой прогноз <span aria-hidden="true">✦</span></button></div></section>
-<section class="screen" id="answer"><div class="reveal-layout"><article class="reveal-card" aria-labelledby="prediction-title"><span class="card-glint" aria-hidden="true"></span><div class="card-inner"><div class="card-kicker">✦ ТВОЙ ПЕРСОНАЛЬНЫЙ ПРОГНОЗ ✦</div><h2 id="prediction-title" tabindex="-1"></h2><div class="card-year" id="prediction-year"></div><div class="card-rule" aria-hidden="true"><span></span></div><p class="card-copy card-intro" id="prediction-intro"></p><div class="card-rule" aria-hidden="true"><span></span></div><p class="card-copy card-body" id="prediction-body"></p><div class="card-rule" aria-hidden="true"><span></span></div><p class="card-copy card-close" id="prediction-close"></p><button class="again" id="again">Вернуться к сфере</button></div></article></div></section>
+<section class="screen" id="answer"><div class="reveal-layout"><article class="reveal-card" aria-labelledby="prediction-title"><span class="card-glint" aria-hidden="true"></span><div class="card-inner"><div class="card-kicker">✦ ТВОЙ ПЕРСОНАЛЬНЫЙ ПРОГНОЗ ✦</div><h2 id="prediction-title" tabindex="-1"></h2><div id="prediction-paragraphs"></div><div class="card-achievement" id="prediction-achievement"></div></div></article><div class="answer-actions"><button class="again" id="again">Вернуться к сфере</button></div></div></section>
 </main></div>
 <script>
   const screens=[...document.querySelectorAll('.screen')];
-  const demoPrediction={title:'Время больших возможностей',year:'2027 · НОВЫЙ УРОВЕНЬ',intro:'Ты уже ближе к переменам, чем кажется.',body:'В новом году идея, которую ты давно откладывала, неожиданно найдёт путь к реализации. Доверься своему опыту, смелее предлагай решения и выбирай то, что действительно откликается именно тебе.',closing:'Пусть каждый следующий шаг открывает больше, чем ты ожидала.'};
-  document.getElementById('prediction-title').textContent=demoPrediction.title;
-  document.getElementById('prediction-year').textContent=demoPrediction.year;
-  document.getElementById('prediction-intro').textContent=demoPrediction.intro;
-  document.getElementById('prediction-body').textContent=demoPrediction.body;
-  document.getElementById('prediction-close').textContent=demoPrediction.closing;
+  function renderPrediction(prediction){
+    document.getElementById('prediction-title').textContent=prediction.title;
+    const paragraphs=document.getElementById('prediction-paragraphs');
+    paragraphs.replaceChildren();
+    prediction.paragraphs.forEach((paragraph,index)=>{
+      if(index){
+        const divider=document.createElement('div');
+        divider.className='card-rule';
+        divider.setAttribute('aria-hidden','true');
+        divider.append(document.createElement('span'));
+        paragraphs.append(divider);
+      }
+      const text=document.createElement('p');
+      text.className='card-copy';
+      if(paragraph.bold)text.classList.add('card-paragraph--bold');
+      text.textContent=paragraph.text;
+      paragraphs.append(text);
+    });
+    document.getElementById('prediction-achievement').textContent=prediction.achievement;
+  }
+  function normalizeNick(value){return String(value??'').trim().replace(/^@/,'').trim().toLowerCase()}
+  const predictionsPromise=fetch(new URL('assets/predictions.json',document.baseURI),{cache:'no-store'}).then(response=>{
+    if(!response.ok)throw new Error(`Не удалось загрузить predictions (${response.status})`);
+    return response.json();
+  }).then(records=>{
+    if(!records||typeof records!=='object'||Array.isArray(records))throw new Error('Ожидался JSON-объект с предсказаниями');
+    const normalized=Object.create(null);
+    Object.entries(records).forEach(([key,record])=>{
+      if(!record||typeof record!=='object'||!Array.isArray(record.paragraphs)||typeof record.title!=='string'||typeof record.achievement!=='string')throw new Error(`Неверная запись для ника ${key}`);
+      const nick=normalizeNick(record.nickname??key);
+      if(!nick||normalized[nick])throw new Error(`Пустой или повторяющийся ник: ${key}`);
+      normalized[nick]=record;
+    });
+    if(Object.keys(normalized).length!==11)throw new Error(`Ожидалось 11 предсказаний, загружено ${Object.keys(normalized).length}`);
+    return normalized;
+  });
   const loopPairs=new Map();
   document.querySelectorAll('.orb-media').forEach(media=>{
     const calm=media.querySelector('video.calm');
@@ -103,7 +162,62 @@
     loopPairs.set(media,pair);
   });
   function show(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));loopPairs.forEach(pair=>pair.stop());if(id!=='login'){const media=document.querySelector(`#${id} .orb-media`);loopPairs.get(media)?.play()}document.querySelectorAll('video.burst').forEach(v=>{v.pause();v.currentTime=0;v.style.opacity=0});document.querySelector(`#${id} h1, #${id} h2`)?.focus({preventScroll:true})}
-  document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();show('waiting')});
+  const loginForm=document.getElementById('loginForm');
+  const slackNickInput=document.getElementById('slackNick');
+  const loginError=document.getElementById('login-error');
+  const savedNickKey='innim-mens-edition.slackNick';
+  let savedNick='';
+  try{savedNick=normalizeNick(localStorage.getItem(savedNickKey))}catch(error){console.warn('Локальное сохранение ника недоступно:',error)}
+  if(savedNick){slackNickInput.value=savedNick;slackNickInput.readOnly=true}
+  predictionsPromise.then(predictionsByNick=>{
+    if(savedNick&&!predictionsByNick[savedNick.toLocaleLowerCase('ru')]){
+      savedNick='';
+      slackNickInput.value='';
+      slackNickInput.readOnly=false;
+      try{localStorage.removeItem(savedNickKey)}catch(error){console.warn('Не удалось удалить некорректный сохранённый ник:',error)}
+    }
+  }).catch(()=>{});
+  function clearLoginError(){loginError.textContent='';loginError.classList.remove('is-visible');loginError.setAttribute('aria-hidden','true');slackNickInput.removeAttribute('aria-invalid')}
+  slackNickInput.addEventListener('input',clearLoginError);
+  loginForm.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const nick=savedNick||normalizeNick(slackNickInput.value);
+    let prediction;
+    try{
+      const predictionsByNick=await predictionsPromise;
+      prediction=predictionsByNick[nick.toLocaleLowerCase('ru')];
+    }catch(error){
+      console.error('Ошибка загрузки predictions.json:',error);
+      loginError.textContent='Не удалось загрузить прогнозы. Попробуй обновить страницу';
+      loginError.classList.add('is-visible');
+      loginError.removeAttribute('aria-hidden');
+      return;
+    }
+    if(!prediction){
+      if(savedNick){
+        savedNick='';
+        slackNickInput.value='';
+        slackNickInput.readOnly=false;
+        try{localStorage.removeItem(savedNickKey)}catch(error){console.warn('Не удалось удалить некорректный сохранённый ник:',error)}
+      }
+      loginError.textContent='Ник не найден. Проверь его и попробуй ещё раз';
+      loginError.classList.add('is-visible');
+      loginError.removeAttribute('aria-hidden');
+      slackNickInput.setAttribute('aria-invalid','true');
+      slackNickInput.focus();
+      return;
+    }
+    if(!savedNick){
+      savedNick=nick;
+      slackNickInput.value=nick;
+      slackNickInput.readOnly=true;
+      try{localStorage.setItem(savedNickKey,nick)}catch(error){console.warn('Не удалось сохранить ник в этом браузере:',error)}
+    }
+    await document.fonts.ready;
+    clearLoginError();
+    renderPrediction(prediction);
+    show('waiting');
+  });
   const burstCutoffSeconds=3.25;
   const flashDurationMs=400;
   const revealUnderFlashProgress=.06;
